@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import { Users } from 'lucide-react';
 import { getDb } from '@/lib/data';
 import { buildHierarchy, flattenNodes, type AgentNode } from '@/lib/hierarchy';
 import { LIFE_AREAS, lifeAreaForDepartment } from '@/lib/life-map';
 import { VENTURES, getVenture, ventureAgentSet, venturesForAgent } from '@/lib/ventures';
 import { ConductorCard } from '@/components/ConductorCard';
-import { SparkIcon } from '@/components/SparkIcon';
 import { PageHeader } from '@/components/PageHeader';
 import type { Agent, AgentStatus } from '@/lib/schemas';
 
@@ -17,6 +15,29 @@ const STATUS_DOT: Record<AgentStatus, string> = {
   training: 'bg-os-muted animate-pulse',
   planned: 'border border-os-dim bg-transparent',
 };
+
+const DEPARTMENT_EMOJI: Record<string, string> = {
+  'dept-sales': '💼',
+  'dept-marketing-growth': '📣',
+  'dept-tech': '⚙️',
+  'dept-finance': '💰',
+  'dept-comms': '📡',
+  'dept-clients': '🤝',
+};
+
+function agentEmoji(agent: Agent): string {
+  const id = agent.id;
+  if (id === 'conductor') return '🎼';
+  if (id.includes('data') || id.includes('brain') || id.includes('markdown') || id.includes('vector')) return '🧠';
+  if (id.includes('gmail')) return '📧';
+  if (id.includes('whatsapp') || id.includes('slack') || id.includes('comms')) return '💬';
+  if (id.includes('social') || id.includes('zernio') || id.includes('manychat')) return '📲';
+  if (id.includes('arcads') || id.includes('remotion') || id.includes('higgsfield')) return '🎬';
+  if (id.includes('sales') || id.includes('vantage') || id.includes('launchpad')) return '🎯';
+  if (id.includes('stripe') || id.includes('fanbasis') || id.includes('pava') || id.includes('payment')) return '💳';
+  if (id.includes('client') || id.includes('onboard') || id.includes('success')) return '🤝';
+  return '⚙️';
+}
 
 /** Tiny colored dots showing which ventures an agent serves. */
 function VentureDots({ agentId }: { agentId: string }) {
@@ -39,6 +60,7 @@ function AgentPill({ agent, dim = false }: { agent: Agent; dim?: boolean }) {
       className={`hoverable flex items-center gap-1.5 rounded-full border border-os-border bg-os-bg px-2.5 py-1.5 ${dim ? 'opacity-20' : ''}`}
     >
       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[agent.status]}`} />
+      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-os-raised text-[11px]" aria-hidden="true">{agentEmoji(agent)}</span>
       <span className="truncate text-[10px] font-medium">{agent.name}</span>
       <VentureDots agentId={agent.id} />
     </div>
@@ -65,15 +87,15 @@ function AgentNodePill({
 }
 
 /** A flanking system card next to the AI Head, linked to its view. */
-function SystemCard({ href, title, caption }: { href: string; title: string; caption: string }) {
+function SystemCard({ href, title, caption, emoji }: { href: string; title: string; caption: string; emoji: string }) {
   return (
     <Link
       href={href}
       className="hoverable group block w-44 rounded-xl border border-os-border bg-os-surface p-3 text-center"
     >
       <div className="flex justify-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-os-border-bright bg-os-bg">
-          <SparkIcon size={20} shade="#a3a3a3" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-os-border-bright bg-os-bg text-base">
+          <span aria-hidden="true">{emoji}</span>
         </div>
       </div>
       <div className="mt-1.5 text-xs font-bold">{title}</div>
@@ -171,8 +193,8 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
 
       {/* Operator */}
       <div className="flex flex-col items-center">
-        <Users className="h-7 w-7 text-os-text" />
-        <div className="mt-1 text-base font-bold tracking-wide">Alex Rivera</div>
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-os-border-bright bg-os-raised text-xl" aria-hidden="true">🧙‍♂️</div>
+        <div className="mt-1 text-base font-bold tracking-wide">Neeko</div>
         <div className="text-[10px] uppercase tracking-[0.3em] text-os-dim">Operator</div>
         <div className="mt-2 h-6 w-px bg-os-border-bright" />
         <div className="text-[10px] uppercase tracking-[0.2em] text-os-muted">Conductor (Super Agent)</div>
@@ -181,7 +203,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
 
       {/* AI Head row: G-Brain ── Conductor ── Comms Feed */}
       <div className="flex items-center justify-center gap-0">
-        <SystemCard href="/brain" title="G-Brain" caption="markdown + pgvector knowledge store" />
+        <SystemCard href="/brain" title="G-Brain" caption="markdown + pgvector knowledge store" emoji="🧠" />
         <div className="hidden h-px w-10 bg-os-border-bright md:block" />
         {conductor ? (
           <ConductorCard conductor={conductor} agentNames={agentNames} initialBroadcast={lastBroadcast} />
@@ -191,7 +213,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
           </div>
         )}
         <div className="hidden h-px w-10 bg-os-border-bright md:block" />
-        <SystemCard href="/comms" title="Comms Feed" caption="Gmail · WhatsApp · Slack, unified" />
+        <SystemCard href="/comms" title="Comms Feed" caption="Gmail · WhatsApp · Slack, unified" emoji="💬" />
       </div>
 
       {/* Trunk down to the department rail */}
@@ -231,10 +253,10 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
                   </div>
                 )}
                 <div
-                  className="hoverable group flex h-16 w-16 items-center justify-center rounded-2xl bg-os-raised"
+                  className="hoverable group flex h-16 w-16 items-center justify-center rounded-full bg-os-raised text-2xl"
                   style={{ border: `1px solid ${area?.color ?? '#333333'}55`, boxShadow: `0 0 18px ${area?.color ?? '#000000'}22` }}
                 >
-                  <SparkIcon size={34} shade={area?.color ?? department.color} />
+                  <span aria-hidden="true">{DEPARTMENT_EMOJI[department.id] ?? '🏢'}</span>
                 </div>
 
               {instanceAgents.length > 0 && (
@@ -259,6 +281,7 @@ export default function OrgChartPage({ searchParams }: { searchParams?: { ventur
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-1.5">
                           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[agent.status]}`} />
+                          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-os-raised text-[11px]" aria-hidden="true">{agentEmoji(agent)}</span>
                           <span className="truncate text-xs font-bold">{agent.name}</span>
                           <VentureDots agentId={agent.id} />
                         </div>

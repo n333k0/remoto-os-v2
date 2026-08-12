@@ -406,7 +406,7 @@ export default async function BrainPage() {
           <FlowStep
             dashed
             title="Fallback: local grep"
-            detail="If Supabase is paused or unreachable, FOUNDER OS greps the markdown brain-store directly — fewer smarts, zero downtime."
+            detail="If Supabase is paused or unreachable, REMOTO OS greps the markdown brain-store directly — fewer smarts, zero downtime."
           />
         </div>
       </section>

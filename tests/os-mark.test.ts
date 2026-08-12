@@ -10,19 +10,18 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), 'utf8');
  * the mark; no raster emblem in the app chrome.
  */
 describe('OS mark branding', () => {
-  test('the mark is the ring with an UPRIGHT letter-S seam in brand red', () => {
+  test('the mark uses the Remoto R logo in the neutral brand color', () => {
     const mark = read('components/OsMark.tsx');
-    expect(mark).toContain('#ef4444');
-    // vertical S (Alex: "vertical like the O") — stacked arcs, no rotation
-    expect(mark).toContain('d="M 50 22.53 A 13.74 13.74 0 0 0 50 50 A 13.74 13.74 0 0 1 50 77.47"');
+    expect(mark).toContain('#e6e6e6');
+    expect(mark).toContain('viewBox="0 0 175 176"');
+    expect(mark).toContain('REMOTO OS');
     expect(mark).not.toContain('rotate(');
-    expect(mark).toMatch(/circle cx=\{50\} cy=\{50\} r=\{30\.8\}/);
   });
 
   test('the sidebar brands with the mark, no raster emblem', () => {
     const sidebar = read('components/Sidebar.tsx');
     expect(sidebar).toContain('OsMark');
-    expect(sidebar).toContain('FOUNDER OS');
+    expect(sidebar).toContain('REMOTO OS');
     expect(sidebar).not.toMatch(/emblem|\.png/i);
     // the mark renders no text at all — the logo is the only lockup element
     expect(read('components/OsMark.tsx')).not.toMatch(/<text/);

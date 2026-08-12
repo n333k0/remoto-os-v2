@@ -80,6 +80,7 @@ export const INTEGRATIONS: Integration[] = [
   { slug: 'obsidian', name: 'Notes', tagline: 'Markdown vault', category: 'Storage', connectorId: 'obsidian', envKeys: [] },
 
   // AI & Automation
+  { slug: 'remoto-ai', name: 'Remoto AI', tagline: 'Ollama, Codex & hosted chat', category: 'AI & Automation', connectorId: 'llm', popular: true, envKeys: [] },
   { slug: 'openai', name: 'OpenAI', tagline: 'GPT models & embeddings', category: 'AI & Automation' },
   { slug: 'anthropic', name: 'Anthropic', tagline: 'Claude models', category: 'AI & Automation', popular: true },
   { slug: 'zapier', name: 'Zapier', tagline: 'Automate anything', category: 'AI & Automation' },

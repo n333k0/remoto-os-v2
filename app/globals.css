@@ -746,3 +746,59 @@ body {
 html.conductor-dragging .os-shell {
   transition: none;
 }
+
+/* ---------------- Stack Technical Dashboard skin ----------------
+   Visual language adapted from assets/Stack Technical Dashboard.html without
+   changing routes, information hierarchy, or interaction behavior. The
+   Monolith remains the default identity, but its surfaces now use the warmer
+   smoked-glass, soft-border, rounded-card treatment from the reference. */
+:root,
+:root[data-theme='mono'] {
+  --bg: #0e0d0c;
+  --bg-2: #121110;
+  --surface: rgba(28, 26, 25, 0.72);
+  --surface-2: rgba(35, 33, 32, 0.58);
+  --surface-3: rgba(45, 42, 40, 0.72);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #dcd6d1;
+  --text-2: #8e8884;
+  --text-3: #5c5855;
+  --accent: #dcd6d1;
+  --accent-2: #c8c0ba;
+  --accent-ink: #0e0d0c;
+  --glow: 0 0 24px rgba(142, 136, 132, 0.15);
+  --grid: rgba(255, 255, 255, 0.02);
+  --hairline: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='mono'] body,
+:root:not([data-theme]) body {
+  background-image:
+    radial-gradient(circle at 50% -20%, rgba(142, 136, 132, 0.1) 0%, transparent 50%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 80px 80px, 80px 80px;
+}
+
+:root[data-theme='mono'] .rounded-lg,
+:root[data-theme='mono'] .rounded-xl,
+:root:not([data-theme]) .rounded-lg,
+:root:not([data-theme]) .rounded-xl {
+  border-radius: 24px;
+}
+
+:root[data-theme='mono'] .rounded-md,
+:root:not([data-theme]) .rounded-md {
+  border-radius: 12px;
+}
+
+:root[data-theme='mono'] .bg-os-surface,
+:root:not([data-theme]) .bg-os-surface {
+  backdrop-filter: blur(20px);
+}
+
+:root[data-theme='mono'] .hoverable:hover,
+:root:not([data-theme]) .hoverable:hover {
+  box-shadow: 0 0 24px rgba(142, 136, 132, 0.08);
+}

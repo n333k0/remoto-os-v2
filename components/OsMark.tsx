@@ -1,19 +1,11 @@
-/**
- * The OS mark — the ring-and-S logo from Alex's Founder OS brand assets
- * (os-mark.png), recreated as a crisp inline vector so it scales and themes.
- * Ring proportions calibrated against the source PNG (r 30.8 / stroke 6.64
- * on a 100 box); the seam is the half-radius arc pair stood UPRIGHT as a
- * letter S — Alex's call (2026-07-13): the S runs vertical like the O,
- * never the lying-down wave. Brand red #ef4444 by default; pass `color` to
- * re-ink it. (And the OS logo only — never the "Founder" wordmark.)
- */
-export function OsMark({ size = 34, color = '#ef4444', className }: { size?: number; color?: string; className?: string }) {
+/** Remoto OS brand mark. */
+export function OsMark({ size = 34, color = '#e6e6e6', className }: { size?: number; color?: string; className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} className={className} role="img" aria-label="Founder OS">
-      <g fill="none" stroke={color} strokeWidth={6.64}>
-        <circle cx={50} cy={50} r={30.8} />
-        <path d="M 50 22.53 A 13.74 13.74 0 0 0 50 50 A 13.74 13.74 0 0 1 50 77.47" />
-      </g>
+    <svg viewBox="0 0 175 176" width={size} height={size} className={className} role="img" aria-label="REMOTO OS">
+      <path
+        d="M131.714 11.3889C144.932 18.9421 155.377 29.4459 162.93 42.8411C170.483 56.2363 174.319 71.2838 174.319 87.9245C174.319 104.565 170.542 119.613 162.93 133.008C155.377 146.403 144.932 156.907 131.714 164.46C118.496 172.013 103.802 175.849 87.6335 175.849C71.4648 175.849 56.7714 172.072 43.5532 164.46C30.335 156.907 19.8903 146.403 12.3371 133.008C4.78383 119.613 0.948242 104.565 0.948242 87.9245C0.948242 71.2838 4.72482 56.2363 12.3371 42.8411C19.8903 29.4459 30.335 18.9421 43.5532 11.3889C56.7714 3.83563 71.4648 0 87.6335 0C103.802 0 118.496 3.77662 131.714 11.3889ZM123.452 150.711C134.015 144.81 142.336 136.431 148.414 125.632C154.492 114.833 157.501 102.264 157.501 87.9245C157.501 73.5851 154.492 61.0161 148.414 50.2173C142.336 39.4185 134.015 31.0391 123.452 25.1381C112.89 19.2372 100.911 16.2867 87.6335 16.2867C74.3563 16.2867 63.3215 19.2372 52.6997 25.1381C42.019 31.0391 33.5806 39.4775 27.2076 50.3353C20.8935 61.2521 17.707 73.7622 17.707 87.9245C17.707 102.087 20.8935 114.597 27.2076 125.514C33.5216 136.431 42.019 144.81 52.6997 150.711C63.3805 156.612 75.0054 159.562 87.6335 159.562C100.97 159.562 112.89 156.612 123.452 150.711ZM120.325 85.8002C117.315 89.8718 112.831 92.8223 106.812 94.6516L128.055 130.353H106.34L86.6303 96.894H74.4153V130.353H54.7061V46.6767H95.1867C104.51 46.6767 111.769 49.0371 117.02 53.6398C122.272 58.3016 124.869 64.2026 124.869 71.3428C124.869 76.8307 123.393 81.6105 120.384 85.6821L120.325 85.8002ZM74.3563 81.6695H92.0592C96.5439 81.6695 99.8486 80.7847 101.914 78.896C103.979 77.0667 105.041 74.5883 105.041 71.4018C105.041 65.0877 100.616 61.9012 91.8232 61.9012H74.3563V81.6105V81.6695Z"
+        fill={color}
+      />
     </svg>
   );
 }

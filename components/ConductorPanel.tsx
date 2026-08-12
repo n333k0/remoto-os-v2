@@ -20,7 +20,7 @@ type ScreenCtx = { title: string; context: string };
 /** Cross-component open signal — the Topbar agent icon fires this. */
 export const CONDUCTOR_OPEN_EVENT = 'conductor:open';
 
-const WIDTH_KEY = 'alex-conductor-w';
+const WIDTH_KEY = 'neeko-conductor-w';
 const MIN_W = 300;
 const MAX_W = 760;
 const clampW = (w: number) => Math.min(MAX_W, Math.max(MIN_W, Math.round(w)));

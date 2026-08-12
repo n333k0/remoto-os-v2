@@ -61,6 +61,7 @@ const LETTERMARK: Record<string, string> = {
   manychat: '#0084FF',
   skool: '#E4573D',
   'proposal-gen': '#00764f',
+  'remoto-ai': '#e6e6e6',
 };
 
 function siFor(slug: string): SiIcon | null {

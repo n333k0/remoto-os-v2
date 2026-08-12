@@ -52,8 +52,9 @@ export function ConductorCard({
       <div className="text-center text-[10px] uppercase tracking-[0.25em] text-os-dim">AI Head</div>
 
       {/* Living core — breathes and orbits while the Conductor is broadcasting */}
-      <div className="mt-2 flex justify-center">
+      <div className="relative mt-2 flex justify-center">
         <ConductorEmblem size={62} thinking={sending} />
+        <span className="absolute inset-0 z-10 grid place-items-center text-xl" aria-hidden="true">🎼</span>
       </div>
       <div className="mt-2 text-center text-sm font-bold tracking-[0.2em]">CONDUCTOR</div>
       <div className="text-center text-[10px] text-os-dim">

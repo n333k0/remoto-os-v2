@@ -1,40 +1,49 @@
-# FOUNDER OS — agent rules
+# REMOTO OS agent instructions
 
-Full project docs live in **CLAUDE.md** (same directory) — read it first.
-This file exists so non-Claude agents (Codex, etc.) get the same house rules.
+Read `CURRENT.md`, `CONTEXT_MAP.md`, and `DECISIONS.md` before changing code.
+Read `CLAUDE.md` for the full architecture and project history.
+
+## What this repo is
+
+Remoto OS is a local-first operator console for Neeko. It combines agents,
+communications, CRM and revenue signals, social operations, knowledge, tasks,
+and connector health in one Next.js app on port 4100.
 
 ## Non-negotiables
 
-- **Never commit or copy secrets.** Credentials live in `.env.local`
-  (gitignored) and Alex's canonical files; `lib/creds.ts` resolves them.
-  Never copy keys from `~/knowledge/.env.agents` into the repo.
-- **Never push to any remote or touch `main` without Alex's explicit yes.**
-  Commit locally on `founder-os`, small checkpoints, often.
-- **Don't kill the dev server on 4100 or 4101** — other sessions use them.
-  If your edit crashes the dev server's hot reload, fix it fast: a crash loop
-  corrupts `.next` and breaks every session's page chunks (kill the port,
-  `rm -rf .next`, restart).
-- `/org` markup is frozen — do not restructure it.
-- No em/en dashes in anything written for Alex.
+- Never commit or copy secrets. Credentials belong in `.env.local` or the
+  machine credential files read by `lib/creds.ts`.
+- Never push or modify a remote or the `main` branch unless the user explicitly
+  asks for it. The user explicitly authorized the `remoto-os-v2` GitHub repo.
+- Do not kill an existing dev server on port 4100 or 4101 without confirming it
+  is this session's process.
+- Keep `/org` markup and hierarchy stable. Restyle through shared CSS unless a
+  requested feature truly needs markup changes.
+- No em or en dashes in new user-facing writing.
+- Use the repository layer for data. Pages and routes must not query SQLite.
+- Add Zod validation for data crossing DB or API boundaries.
 
-## How to work
+## Development loop
 
-- TDD: failing test first (`tests/`, one file per module,
-  `FOUNDER_OS_DB=:memory:`), then implement. `npm test` and
-  `npm run typecheck` must be green before claiming done.
-- Everything reads through the repo layer: `lib/db.ts` repos + `lib/schemas.ts`
-  Zod validation + `lib/seed.ts` seeds. Never query SQLite from a page/route.
-- Theme via CSS vars on `data-theme` (five themes in `app/globals.css`);
-  Tailwind `os.*` tokens map to them. Keep `tailwind.config.ts` and
-  `globals.css` in sync.
-- Commands: `npm run dev` (port 4100) · `npm test` · `npm run typecheck` ·
-  `npm run seed` · `npm run brain:docs`.
+```bash
+npm run dev
+npm test
+npm run typecheck
+npm run seed
+```
 
-## Multi-agent etiquette
+Write a failing test first for behavior changes. Keep tests isolated with
+`FOUNDER_OS_DB=:memory:` or a temporary database. Run the relevant test, then
+run the full suite and typecheck before handoff.
 
-Multiple agent sessions (Claude, Codex) work this repo concurrently:
-- `git log --oneline` to see where others are; commit small and often.
-- Coordinate by surface: don't edit a page/component another session has
-  uncommitted changes in (`git status` shows them).
-- The Playwright browser is shared across sessions — expect interference.
-- Leave handoff notes in `docs/` if you stop mid-feature.
+## Continuity rule
+
+After meaningful changes, update `CURRENT.md`. Record why important choices
+were made in `DECISIONS.md`. Put file locations and deeper references in
+`CONTEXT_MAP.md`. Chat history is not a substitute for these files.
+
+## Future deployment
+
+Keep the app suitable for VPN or private-host deployment: bind and expose only
+through a trusted reverse proxy, keep secrets server-side, avoid browser access
+to local credentials, and do not assume localhost is public.

@@ -1,16 +1,16 @@
-# Founder OS
+# REMOTO OS
 
 **A personal operating system for a one-person business: a live web command
 center that runs your company as a set of AI-assisted "departments."**
 
-Founder OS turns the tabs, tools, and mental overhead of running a solo business
+REMOTO OS turns the tabs, tools, and mental overhead of running a solo business
 into one screen: unified comms, a client funnel, social growth, finances, a
 knowledge graph, and a roster of named AI agents that each own a real job.
 
 This repository is the **open-source demo build**. It ships seeded with
 realistic placeholder data, so every page is alive out of the box with no
 accounts, no API keys, and nothing to configure. It's the same system taught,
-live, in the [Founder OS cohort](https://www.thefounderos.com); this repo lets
+live, in the [REMOTO OS cohort](https://www.thefounderos.com); this repo lets
 you explore and run it yourself.
 
 > Want to build your own, live, with guidance? That's what the cohort is for.
@@ -27,6 +27,24 @@ npm install
 cp .env.example .env.local   # optional; only needed to wire live integrations
 npm run dev                  # http://localhost:4100
 ```
+
+### Agent chat providers
+
+Remoto OS supports three real chat modes:
+
+- `LLM_PROVIDER=ollama` uses a local Ollama model with no API key or per-message charge.
+- `LLM_PROVIDER=codex` runs the installed Codex CLI and uses its own ChatGPT OAuth login. Run `codex login` first.
+- `LLM_PROVIDER=gateway` uses a metered Vercel AI Gateway API key.
+
+Set the provider in `.env.local`. Ollama is the recommended default for local, low-cost chat:
+
+```bash
+LLM_PROVIDER=ollama
+OLLAMA_MODEL=qwen2.5-coder:7b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+```
+
+Codex mode is useful for stronger hosted responses, but the app's live read-only tools are bridged only in Ollama and Gateway modes.
 
 A local SQLite database is **seeded with demo data on first run**, so every page
 is populated immediately. No credentials are required to browse. Navigate with
@@ -226,5 +244,5 @@ MIT. See [`LICENSE`](LICENSE).
 
 ---
 
-Built as the reference implementation for **Founder OS**.
+Built as the reference implementation for **REMOTO OS**.
 [thefounderos.com](https://www.thefounderos.com)
