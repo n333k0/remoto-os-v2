@@ -40,15 +40,17 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // Monolith lettering: mono everywhere — Space Grotesk is retired.
-        sans: ['var(--font-mono)', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        // Stack dashboard typography: humanist UI text with mono reserved for
+        // telemetry, ids, and technical readouts.
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
         mono: ['var(--font-mono)', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
-        // class names stay so no component edits; the values go sharp
-        'sm-t': '0px',
-        'md-t': '0px',
-        'lg-t': '0px',
+        // Existing component class names stay stable; Stack supplies the
+        // rounded 8 / 12 / 24px surface language.
+        'sm-t': '8px',
+        'md-t': '12px',
+        'lg-t': '24px',
       },
     },
   },

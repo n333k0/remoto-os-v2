@@ -748,10 +748,8 @@ html.conductor-dragging .os-shell {
 }
 
 /* ---------------- Stack Technical Dashboard skin ----------------
-   Visual language adapted from assets/Stack Technical Dashboard.html without
-   changing routes, information hierarchy, or interaction behavior. The
-   Monolith remains the default identity, but its surfaces now use the warmer
-   smoked-glass, soft-border, rounded-card treatment from the reference. */
+   Visual language taken from assets/Stack Technical Dashboard.html without
+   changing routes, information hierarchy, or interaction behavior. */
 :root,
 :root[data-theme='mono'] {
   --bg: #0e0d0c;
@@ -781,24 +779,105 @@ html.conductor-dragging .os-shell {
   background-size: 100% 100%, 80px 80px, 80px 80px;
 }
 
+:root[data-theme='mono'] body,
+:root:not([data-theme]) body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* The reference uses 8 / 12 / 24px radii. These selectors cover both the
+   existing Tailwind aliases and ordinary utility classes. */
 :root[data-theme='mono'] .rounded-lg,
 :root[data-theme='mono'] .rounded-xl,
+:root[data-theme='mono'] .rounded-lg-t,
+:root[data-theme='mono'] .rounded-xl-t,
 :root:not([data-theme]) .rounded-lg,
-:root:not([data-theme]) .rounded-xl {
+:root:not([data-theme]) .rounded-xl,
+:root:not([data-theme]) .rounded-lg-t,
+:root:not([data-theme]) .rounded-xl-t {
   border-radius: 24px;
 }
 
 :root[data-theme='mono'] .rounded-md,
-:root:not([data-theme]) .rounded-md {
+:root[data-theme='mono'] .rounded-md-t,
+:root:not([data-theme]) .rounded-md,
+:root:not([data-theme]) .rounded-md-t {
   border-radius: 12px;
 }
 
+:root[data-theme='mono'] .rounded-sm-t,
+:root:not([data-theme]) .rounded-sm-t {
+  border-radius: 8px;
+}
+
 :root[data-theme='mono'] .bg-os-surface,
-:root:not([data-theme]) .bg-os-surface {
+:root[data-theme='mono'] .bg-os-surface\/90,
+:root[data-theme='mono'] .bg-os-surface\/80,
+:root:not([data-theme]) .bg-os-surface,
+:root:not([data-theme]) .bg-os-surface\/90,
+:root:not([data-theme]) .bg-os-surface\/80 {
   backdrop-filter: blur(20px);
+}
+
+/* App furniture retains the existing navigation hierarchy, but now reads as
+   one Stack-style glass workspace rather than a terminal of hard boxes. */
+:root[data-theme='mono'] aside,
+:root[data-theme='mono'] .os-shell > div:first-child,
+:root:not([data-theme]) aside,
+:root:not([data-theme]) .os-shell > div:first-child {
+  background: rgba(28, 26, 25, 0.72);
+  backdrop-filter: blur(20px);
+}
+
+:root[data-theme='mono'] .os-shell > main,
+:root:not([data-theme]) .os-shell > main {
+  background: transparent;
+}
+
+:root[data-theme='mono'] .hoverable,
+:root:not([data-theme]) .hoverable {
+  background: rgba(28, 26, 25, 0.62);
+  backdrop-filter: blur(16px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 :root[data-theme='mono'] .hoverable:hover,
 :root:not([data-theme]) .hoverable:hover {
+  background: rgba(35, 33, 32, 0.72);
+  border-color: var(--border-strong);
   box-shadow: 0 0 24px rgba(142, 136, 132, 0.08);
+}
+
+:root[data-theme='mono'] table,
+:root:not([data-theme]) table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+:root[data-theme='mono'] th,
+:root[data-theme='mono'] td,
+:root:not([data-theme]) th,
+:root:not([data-theme]) td {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='mono'] input,
+:root[data-theme='mono'] textarea,
+:root[data-theme='mono'] select,
+:root:not([data-theme]) input,
+:root:not([data-theme]) textarea,
+:root:not([data-theme]) select {
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 900px) {
+  :root[data-theme='mono'] .os-shell,
+  :root:not([data-theme]) .os-shell {
+    margin-left: 0 !important;
+  }
+  :root[data-theme='mono'] aside,
+  :root:not([data-theme]) aside {
+    display: none;
+  }
 }
