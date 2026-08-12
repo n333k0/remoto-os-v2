@@ -44,7 +44,9 @@ OLLAMA_MODEL=qwen2.5-coder:7b
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
-Codex mode is useful for stronger hosted responses, but the app's live read-only tools are bridged only in Ollama and Gateway modes.
+Codex mode is useful for stronger hosted responses. It can use the read-only Remoto MCP bridge. The dashboard provider switcher applies the choice without a restart.
+
+Project continuity docs: [`CURRENT.md`](./CURRENT.md), [`CONTEXT_MAP.md`](./CONTEXT_MAP.md), [`DECISIONS.md`](./DECISIONS.md), and [`USER_GUIDE.md`](./USER_GUIDE.md).
 
 A local SQLite database is **seeded with demo data on first run**, so every page
 is populated immediately. No credentials are required to browse. Navigate with

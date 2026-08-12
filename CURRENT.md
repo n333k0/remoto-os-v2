@@ -18,7 +18,10 @@ Updated: 2026-08-12
 - Agent conversations persist in SQLite by design. Old test messages remain
   until chat clearing is implemented.
 - The repository has 100 test files and the latest full run passed 879 tests.
-  Typecheck passes.
+  Typecheck and production build pass.
+- Work is committed locally on branch `remoto-os-v2`. GitHub publication is
+  pending because the active `gh` login is `n333k0`, while the requested owner
+  `Bennettxai` is a different account.
 
 ## Current live connector reality
 
